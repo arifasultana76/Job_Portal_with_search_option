@@ -1,0 +1,82 @@
+{% extends 'master/base.html' %}
+
+{% block content %}
+    <h1>Applicant list for {{job.title}}</h1>
+
+    <h2>Matched Seekers</h2>
+    {% for seeker in matched_seekers %}
+    <div class="card">
+        <div class="detail-row">
+            <div class="detail-label">Name</div>
+            <div class="detail-value">:{{seeker.seeker.display_name}}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Skills</div>
+            <div class="detail-value">:{{seeker.skill_set}}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Resume</div>
+            <div class="detail-value">
+                {% if seeker.resume %}
+                    <a href="{{seeker.resume.url}}" target="_blank">{{seeker.resume}}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p>No matched seekers found.</p>
+    {% endfor %}
+
+    <h2>Applicants</h2>
+    {% for data in applicant_data %}
+    <div class="card">
+        
+        <div class="detail-row">
+            <div class="detail-label">Applicant Name</div>
+            <div class="detail-value">:{{data.applicant.display_name}}</div>
+        </div>
+      
+        <div class="detail-row">
+            <div class="detail-label">Salary</div>
+            <div class="detail-value">:{{data.job.salary}}</div>
+        </div>
+
+        <div class="detail-row">
+            <div class="detail-label">Deadline</div>
+            <div class="detail-value">:{{data.job.deadline}}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Resume</div>
+            <div class="detail-value">
+                <a href="{{data.resume.url}}" target="_blank">{{data.resume}}</a>
+            </div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Status</div>
+            <div class="detail-value">{{data.status}}
+                
+            </div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Progress</div>
+            <div class="detail-value">
+                <form action="{% url 'status_change_func' %}" method="GET">
+                    <input type="text" name="applicant_id" value="{{data.id}}" hidden>
+                    <select name="change_status" id="">
+                        <option value="Pending" {% if data.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Shortlisted" {% if data.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                        <option value="Confirmed" {% if data.status == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                        <option value="Rejected" {% if data.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+        
+
+    </div>
+        
+    {% endfor %}
+        
+{% endblock content %}
+    

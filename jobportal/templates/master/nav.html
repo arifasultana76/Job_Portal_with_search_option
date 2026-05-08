@@ -1,0 +1,23 @@
+ <nav class="navbar">
+    <div class="logo">Job Portal</div>
+    <ul>
+        <form action="{% url 'job_search' %}" method="GET">
+
+            <div class="search">
+                <input type="text" name="query" placeholder="Search Job" id="">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+        <li><a href="{% url 'home_page' %}">Dashboard</a></li>
+        <li><a href="{% url 'job_list' %}">Jobs</a></li>
+        
+        {% if request.user.user_type == 'Jobseekers' %}
+        <li><a href="{% url 'applied_job_list' %}">Applied Jobs</a></li>
+            
+        {% endif %}
+            
+        <li><a href="{% url 'profile_page' %}">Profile</a></li>
+        <li><a href="{% url 'logout_page' %}">Logout</a></li>
+    
+    </ul>
+</nav>
